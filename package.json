@@ -24,7 +24,7 @@
 		"vitest": "3.2.4",
 		"wrangler": "4.56.0"
 	},
-	"private": true,
+	"private": false,
 	"scripts": {
 		"cf-typegen": "wrangler types",
 		"check": "tsc --noEmit && wrangler deploy --dry-run",
