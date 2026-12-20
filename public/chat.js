@@ -15,7 +15,7 @@ let chatHistory = [
 	{
 		role: "assistant",
 		content:
-			"Hello! I'm AryAI, created by Aryhoo. How can I help you today?",
+			"Hello! I'm AryAI, How can I help you today?",
 	},
 ];
 let isProcessing = false;
