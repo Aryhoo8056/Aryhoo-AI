@@ -1,23 +1,55 @@
-/**
- * Type definitions for the LLM chat application.
- */
-
 export interface Env {
-	/**
-	 * Binding for the Workers AI API.
-	 */
-	AI: Ai;
+  AI: {
+    run: (
+      model: string,
+      inputs: Record<string, unknown>
+    ) => Promise<unknown>;
+  };
 
-	/**
-	 * Binding for static assets.
-	 */
-	ASSETS: { fetch: (request: Request) => Promise<Response> };
+  ASSETS: {
+    fetch: (request: Request) => Promise<Response>;
+  };
 }
 
-/**
- * Represents a chat message.
- */
+export type ChatRole = "system" | "user" | "assistant";
+
+export type ChatContentPart =
+  | {
+      type: "text";
+      text: string;
+    }
+  | {
+      type: "image_url";
+      image_url: {
+        url: string;
+      };
+    };
+
 export interface ChatMessage {
-	role: "system" | "user" | "assistant";
-	content: string;
+  role: ChatRole;
+  content: string | ChatContentPart[];
+}
+
+export interface UserProfile {
+  name?: string;
+  language?: string;
+}
+
+export interface IncomingAttachment {
+  name: string;
+  type: string;
+  size: number;
+  kind: "text" | "image" | "binary";
+  text?: string;
+  dataUrl?: string;
+}
+
+export interface ChatRequest {
+  messages: Array<{
+    role: "user" | "assistant";
+    content: string;
+  }>;
+
+  profile?: UserProfile;
+  attachments?: IncomingAttachment[];
 }
