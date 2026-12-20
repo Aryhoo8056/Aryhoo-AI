@@ -20,7 +20,7 @@ if (!chatMessages || !userInput || !sendButton || !typingIndicator) {
 let chatHistory = [
     {
         role: "assistant",
-        content: "Hello! I'm AryAI, created by Aryhoo. How can I help you today?"
+        content: "Hello! I'm AryAI. How can I help you today?"
     }
 ];
 
