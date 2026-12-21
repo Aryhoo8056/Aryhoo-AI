@@ -24,5 +24,12 @@
       "enabled": false
     }
   },
+    "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aryai-users",
+      "database_id": "4b980e22-e182-4576-be16-cd53924faea5"
+    }
+  ],
   "upload_source_maps": true
 }
